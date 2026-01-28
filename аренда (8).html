@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="format-detection" content="telephone=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#667eea">
+    <title>Аренда оборудования для чистки</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 20px;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            -webkit-text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 26px;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+
+        /* Кнопка бронирования */
+        .book-button {
+            display: inline-block;
+            padding: 25px 60px;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 15px;
+            background: #25D366;
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .book-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Итоговая сумма */
+        .total-section {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 3px solid #ff6b6b;
+            text-align: center;
+        }
+
+        .total-row {
+            font-size: 42px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .total-price {
+            color: #ff6b6b;
+            font-size: 52px;
+            margin-top: 10px;
+        }
+
+        /* Секции */
+        section {
+            background: white;
+            margin: 30px 0;
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            font-size: 38px;
+            color: #667eea;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        /* Категории оборудования */
+        .equipment-category {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            font-size: 32px;
+            color: #764ba2;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .category-icon {
+            font-size: 40px;
+            margin-right: 15px;
+        }
+
+        /* Карточки оборудования с чекбоксами */
+        .equipment-item {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .equipment-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .equipment-item input[type="checkbox"] {
+            width: 35px;
+            height: 35px;
+            min-width: 35px;
+            min-height: 35px;
+            margin-right: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+            -webkit-appearance: checkbox;
+            -moz-appearance: checkbox;
+            appearance: checkbox;
+            position: relative;
+            z-index: 1;
+        }
+
+        .equipment-item {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .equipment-info {
+            flex: 1;
+        }
+
+        .equipment-name {
+            font-size: 26px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .equipment-desc {
+            font-size: 20px;
+            color: #666;
+        }
+
+        .equipment-price {
+            font-size: 34px;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-left: 20px;
+            white-space: nowrap;
+        }
+
+        /* Мобильная версия */
+        @media (max-width: 768px) {
+            body {
+                font-size: 18px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            header {
+                padding: 35px 20px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .subtitle {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+
+            .book-button {
+                padding: 22px 40px;
+                font-size: 24px;
+                width: 100%;
+            }
+
+            header button {
+                padding: 18px 30px !important;
+                font-size: 22px !important;
+                width: 100%;
+            }
+
+            header a[href^="tel"] {
+                padding: 16px 25px !important;
+                font-size: 20px !important;
+                width: 100%;
+                display: block !important;
+            }
+
+            .consult-text {
+                display: none;
+            }
+
+            header > div {
+                flex-direction: column;
+            }
+
+            #instructionsModal > div {
+                margin: 20px;
+                padding: 25px;
+            }
+
+            #instructionsModal h2 {
+                font-size: 28px;
+            }
+
+            #instructionsModal div {
+                font-size: 18px;
+            }
+
+            #instructionsModal button {
+                padding: 15px 30px !important;
+                font-size: 20px !important;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            #topTotalPrice {
+                font-size: 20px !important;
+                padding: 10px 15px !important;
+            }
+
+            .category-title {
+                font-size: 24px;
+                flex-wrap: wrap;
+            }
+
+            .category-icon {
+                font-size: 32px;
+            }
+
+            section {
+                padding: 25px 15px;
+                margin: 20px 0;
+            }
+
+            .equipment-category {
+                margin-bottom: 30px;
+            }
+
+            .equipment-item {
+                flex-direction: row;
+                align-items: flex-start;
+                padding: 20px 15px;
+                margin: 12px 0;
+            }
+
+            .equipment-item input[type="checkbox"] {
+                width: 32px;
+                height: 32px;
+                min-width: 32px;
+                min-height: 32px;
+                margin-right: 15px;
+                margin-top: 5px;
+                -webkit-appearance: checkbox;
+                appearance: checkbox;
+                touch-action: manipulation;
+            }
+
+            input[type="radio"] {
+                width: 28px;
+                height: 28px;
+                min-width: 28px;
+                min-height: 28px;
+                -webkit-appearance: radio;
+                appearance: radio;
+                touch-action: manipulation;
+            }
+
+            .equipment-info {
+                flex: 1;
+            }
+
+            .equipment-name {
+                font-size: 20px;
+                margin-bottom: 6px;
+            }
+
+            .equipment-desc {
+                font-size: 16px;
+                line-height: 1.4;
+            }
+
+            .equipment-price {
+                font-size: 24px;
+                margin-left: 10px;
+                margin-top: 5px;
+            }
+
+            .total-section {
+                padding: 25px 20px;
+                margin: 25px 0;
+            }
+
+            .total-row {
+                font-size: 28px;
+            }
+
+            .total-price {
+                font-size: 38px;
+            }
+
+            input[type="text"],
+            input[type="tel"] {
+                padding: 12px !important;
+                font-size: 18px !important;
+            }
+
+            label {
+                font-size: 18px !important;
+            }
+
+            /* Адрес в столбик на мобильных */
+            section div[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* Очень маленькие экраны */
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .equipment-item {
+                flex-direction: column;
+            }
+
+            .equipment-price {
+                margin: 8px 0 0 47px;
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🧹 Аренда оборудования</h1>
+        <p class="subtitle">Профессиональная техника для чистки</p>
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;">
+            <button onclick="openInstructions()" style="padding: 20px 40px; font-size: 26px; font-weight: bold; border-radius: 15px; background: #ff6b6b; color: white; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                📖 Инструкция
+            </button>
+            <button onclick="openUsage()" style="padding: 20px 40px; font-size: 26px; font-weight: bold; border-radius: 15px; background: #4caf50; color: white; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                💡 Применение оборудования
+            </button>
+            <button onclick="sendOrder()" style="padding: 25px 60px; font-size: 32px; font-weight: bold; border-radius: 50px; background: linear-gradient(135deg, #c3ff68 0%, #9dd846 50%, #7fb82e 100%); background: -webkit-linear-gradient(135deg, #c3ff68 0%, #9dd846 50%, #7fb82e 100%); color: #2d5016; border: 3px solid rgba(255,255,255,0.5); cursor: pointer; box-shadow: 0 8px 20px rgba(125,180,46,0.4), inset 0 2px 10px rgba(255,255,255,0.3); -webkit-box-shadow: 0 8px 20px rgba(125,180,46,0.4), inset 0 2px 10px rgba(255,255,255,0.3); text-shadow: 0 1px 2px rgba(255,255,255,0.5); -webkit-tap-highlight-color: transparent;">
+                ✅ Забронировать
+            </button>
+        </div>
+        <div style="text-align: center;">
+            <a href="tel:+79135322230" style="display: inline-block; padding: 18px 25px; font-size: 22px; font-weight: bold; text-decoration: none; border-radius: 15px; background: #0088cc; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: transform 0.2s; white-space: nowrap;">
+                📞 <span class="consult-text">Проконсультироваться:</span> <span style="white-space: nowrap;">8 913 532 22 30</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Модальное окно с инструкцией -->
+    <div id="instructionsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+        <div style="max-width: 900px; margin: 40px auto; background: white; border-radius: 20px; padding: 40px; position: relative;">
+            <button onclick="closeInstructions()" style="position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border: none; background: #ff6b6b; color: white; font-size: 24px; border-radius: 50%; cursor: pointer; font-weight: bold;">×</button>
+            
+            <h2 style="font-size: 36px; color: #667eea; margin-bottom: 30px; text-align: center;">📖 Инструкция по использованию</h2>
+            
+            <div style="line-height: 1.8; font-size: 20px; color: #333;">
+                <div style="background: #fff3cd; padding: 20px; border-radius: 12px; margin-bottom: 20px; border-left: 5px solid #ff6b6b;">
+                    <p style="margin-bottom: 15px;">⚠️ <strong>Важно:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li style="margin-bottom: 10px;">Следите, чтобы ёмкость с водой или химией не опустошалась полностью.</li>
+                        <li style="margin-bottom: 10px;">Чтобы бачок с грязной водой не переполнялся.</li>
+                    </ul>
+                </div>
+
+                <div style="background: #e3f2fd; padding: 20px; border-radius: 12px; margin-bottom: 20px; border-left: 5px solid #667eea;">
+                    <p style="margin-bottom: 15px;"><strong>🔧 Режимы работы:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Подача химии:</strong> одна включённая кнопка справа.</li>
+                        <li style="margin-bottom: 10px;"><strong>Промывка мебели:</strong> две нажатые кнопки одновременно (подача воды + втягивание) при нажатом дополнительно курке для подачи воды.</li>
+                    </ul>
+                </div>
+
+                <div style="background: #ffebee; padding: 20px; border-radius: 12px; margin-bottom: 20px; border-left: 5px solid #ff6b6b;">
+                    <p style="margin-bottom: 15px;"><strong>🛠️ Возможные неисправности:</strong></p>
+                    <p style="margin-bottom: 10px;"><strong>Сильно загудел — мало жидкости, хватает воздух:</strong></p>
+                    <ol style="margin-left: 20px;">
+                        <li style="margin-bottom: 8px;">Выключить кнопки</li>
+                        <li style="margin-bottom: 8px;">Долить в ёмкость воду или воду с химией</li>
+                        <li style="margin-bottom: 8px;">Вначале включить одну правую кнопку</li>
+                        <li style="margin-bottom: 8px;">Зажать курок подачи воды и прокачать до исчезновения звука</li>
+                        <li style="margin-bottom: 8px;">Дальше можно работать в штатном режиме</li>
+                    </ol>
+                    <p style="margin-top: 15px; margin-bottom: 10px;"><strong>Если что-то протекает:</strong> не доподключено в быстросъём.</p>
+                </div>
+
+                <div style="background: #f3e5f5; padding: 20px; border-radius: 12px; margin-bottom: 20px; border-left: 5px solid #764ba2;">
+                    <p style="margin-bottom: 15px;"><strong>🧴 Работа с химией:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li style="margin-bottom: 10px;">Химия разводится тёплой водой <strong>не более 50°C</strong></li>
+                        <li style="margin-bottom: 10px;">Перед работой дать раствориться <strong>15–20 минут</strong>, можно дополнительно перемешать</li>
+                        <li style="margin-bottom: 10px;">После нанесения химии также дать <strong>15–20 минут</strong> и можно смывать</li>
+                        <li style="margin-bottom: 10px; color: #d32f2f; font-weight: bold;">⚠️ Свою химию, не предназначенную для моющего пылесоса, заливать в пылесос ЗАПРЕЩЕНО! Во избежание выхода из строя оборудования.</li>
+                    </ul>
+                </div>
+
+                <div style="background: #e8f5e9; padding: 20px; border-radius: 12px; margin-bottom: 20px; border-left: 5px solid #4caf50;">
+                    <p style="margin-bottom: 15px;"><strong>💧 После завершения работ:</strong></p>
+                    <p>Для удаления воды из пылесоса достаточно вставить в отсек воды шланг с насадкой или без и нажать левую кнопку всасывания — весь остаток воды уйдёт в бак с грязной водой.</p>
+                </div>
+
+                <div style="background: #fff3e0; padding: 25px; border-radius: 12px; text-align: center; border: 3px solid #ff9800;">
+                    <p style="font-size: 24px; font-weight: bold; color: #e65100; margin-bottom: 10px;">📞 Нештатная ситуация</p>
+                    <p style="font-size: 28px; font-weight: bold; color: #25D366;">8 913 532 22 30</p>
+                    <p style="font-size: 22px; color: #666;">Роман</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="downloadInstructions()" style="padding: 20px 40px; font-size: 24px; font-weight: bold; border-radius: 12px; background: #4caf50; color: white; border: none; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                    📥 Скачать инструкцию (PDF)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Оборудование -->
+        <section>
+            <h2 style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <span>📋 Выберите оборудование</span>
+                <span id="topTotalPrice" style="font-size: 28px; color: #28a745; font-weight: bold; background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); padding: 12px 25px; border-radius: 12px; border: 2px solid #28a745; box-shadow: 0 2px 8px rgba(40,167,69,0.2);">Итого: 0 ₽</span>
+            </h2>
+
+            <!-- Оборудование для чистки -->
+            <div class="equipment-category">
+                <div class="category-title">
+                    <span class="category-icon">💧</span>
+                    <span>Оборудование для чистки</span>
+                </div>
+
+                <label class="equipment-item">
+                    <input type="checkbox" data-price="1000" onclick="updateTotal();" ontouchend="updateTotal();">
+                    <div class="equipment-info">
+                        <div class="equipment-name">Пылесос KARCHER</div>
+                        <div class="equipment-desc">Моющий пылесос профессионального класса</div>
+                    </div>
+                    <div class="equipment-price">1 000 ₽</div>
+                </label>
+
+                <!-- Доставка или самовывоз -->
+                <div class="equipment-item" style="background: #e3f2fd; border-left: 5px solid #2196f3;">
+                    <div class="equipment-info">
+                        <div class="equipment-name">🚚 Способ получения</div>
+                        <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 12px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; font-size: 20px; padding: 12px; background: white; border-radius: 10px; border: 2px solid #ddd; transition: all 0.3s;" onmouseover="this.style.borderColor='#2196f3'" onmouseout="if(!this.querySelector('input').checked) this.style.borderColor='#ddd'">
+                                <input type="radio" name="delivery" value="delivery" data-price="500" checked onclick="setTimeout(updateDeliveryPrice, 50);" ontouchend="setTimeout(updateDeliveryPrice, 100);" style="width: 24px; height: 24px; margin-right: 12px; cursor: pointer;">
+                                <span style="flex: 1;"><strong>Доставка</strong> — привезти и забрать оборудование</span>
+                                <span style="font-size: 22px; font-weight: bold; color: #ff6b6b;">500 ₽</span>
+                            </label>
+                            <label style="display: flex; align-items: center; cursor: pointer; font-size: 20px; padding: 12px; background: white; border-radius: 10px; border: 2px solid #ddd; transition: all 0.3s;" onmouseover="this.style.borderColor='#4caf50'" onmouseout="if(!this.querySelector('input').checked) this.style.borderColor='#ddd'">
+                                <input type="radio" name="delivery" value="pickup" data-price="0" onclick="setTimeout(updateDeliveryPrice, 50);" ontouchend="setTimeout(updateDeliveryPrice, 100);" style="width: 24px; height: 24px; margin-right: 12px; cursor: pointer;">
+                                <span style="flex: 1;"><strong>Самовывоз</strong> — заберу и привезу сам</span>
+                                <span style="font-size: 22px; font-weight: bold; color: #4caf50;">0 ₽</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="equipment-item">
+                    <input type="checkbox" data-price="500" onclick="setTimeout(updateTotal, 50);" ontouchend="setTimeout(updateTotal, 100);">
+                    <div class="equipment-info">
+                        <div class="equipment-name">Фен-сушка малый</div>
+                        <div class="equipment-desc">Холодный воздух, компактный</div>
+                    </div>
+                    <div class="equipment-price">500 ₽</div>
+                </label>
+
+                <label class="equipment-item">
+                    <input type="checkbox" data-price="800" onclick="setTimeout(updateTotal, 50);" ontouchend="setTimeout(updateTotal, 100);">
+                    <div class="equipment-info">
+                        <div class="equipment-name">Фен-сушка большой</div>
+                        <div class="equipment-desc">Холодный воздух, мощный</div>
+                    </div>
+                    <div class="equipment-price">800 ₽</div>
+                </label>
+
+                <label class="equipment-item">
+                    <input type="checkbox" data-price="500" onclick="setTimeout(updateTotal, 50);" ontouchend="setTimeout(updateTotal, 100);">
+                    <div class="equipment-info">
+                        <div class="equipment-name">Щётка аккумуляторная</div>
+                        <div class="equipment-desc">Электрическая для пола</div>
+                    </div>
+                    <div class="equipment-price">500 ₽</div>
+                </label>
+
+                <label class="equipment-item">
+                    <input type="checkbox" data-price="200" onclick="setTimeout(updateTotal, 50);" ontouchend="setTimeout(updateTotal, 100);">
+                    <div class="equipment-info">
+                        <div class="equipment-name">Щётка механическая</div>
+                        <div class="equipment-desc">Ручная для локальной чистки</div>
+                    </div>
+                    <div class="equipment-price">200 ₽</div>
+                </label>
+
+                <label class="equipment-item">
+                    <input type="checkbox" data-price="300" onclick="setTimeout(updateTotal, 50);" ontouchend="setTimeout(updateTotal, 100);">
+                    <div class="equipment-info">
+                        <div class="equipment-name">Насадка для твёрдого пола</div>
+                        <div class="equipment-desc">Паркет, ламинат, плитка</div>
+                    </div>
+                    <div class="equipment-price">300 ₽</div>
+                </label>
+            </div>
+
+            <!-- Пароочистители -->
+            <div class="equipment-category">
+                <div class="category-title">
+                    <span class="category-icon">💨</span>
+                    <span>Пароочистители</span>
+                </div>
+
+                <label class="equipment-item">
+                    <input type="checkbox" data-price="800" onclick="setTimeout(updateTotal, 50);" ontouchend="setTimeout(updateTotal, 100);">
+                    <div class="equipment-info">
+                        <div class="equipment-name">Начальная версия</div>
+                        <div class="equipment-desc">Для домашнего использования</div>
+                    </div>
+                    <div class="equipment-price">800 ₽</div>
+                </label>
+
+                <label class="equipment-item">
+                    <input type="checkbox" data-price="1200" onclick="setTimeout(updateTotal, 50);" ontouchend="setTimeout(updateTotal, 100);">
+                    <div class="equipment-info">
+                        <div class="equipment-name">Профессиональный</div>
+                        <div class="equipment-desc">Мощная модель для сложных загрязнений</div>
+                    </div>
+                    <div class="equipment-price">1 200 ₽</div>
+                </label>
+            </div>
+
+            <!-- Дополнительно -->
+            <div class="equipment-category">
+                <div class="category-title">
+                    <span class="category-icon">🧴</span>
+                    <span>Дополнительно</span>
+                </div>
+
+                <label class="equipment-item">
+                    <input type="checkbox" data-price="500" onclick="setTimeout(updateTotal, 50);" ontouchend="setTimeout(updateTotal, 100);">
+                    <div class="equipment-info">
+                        <div class="equipment-name">Химия KÄRCHER</div>
+                        <div class="equipment-desc">Немецкая, стандартный диван, 8 кв. м</div>
+                    </div>
+                    <div class="equipment-price">500 ₽</div>
+                </label>
+
+                <label class="equipment-item">
+                    <input type="checkbox" data-price="1000" onclick="setTimeout(updateTotal, 50);" ontouchend="setTimeout(updateTotal, 100);">
+                    <div class="equipment-info">
+                        <div class="equipment-name">Химия KÄRCHER</div>
+                        <div class="equipment-desc">Немецкая, до 40 кв. м мытья полов</div>
+                    </div>
+                    <div class="equipment-price">1 000 ₽</div>
+                </label>
+
+                <!-- Химия с количеством -->
+                <div class="equipment-item" style="background: #fff3cd; border-left: 5px solid #ffc107;">
+                    <input type="checkbox" id="chemQtyCheck" data-price="500" style="display: none;">
+                    <div class="equipment-info">
+                        <div class="equipment-name">Химия KÄRCHER (500₽ за 100 гр)</div>
+                        <div class="equipment-desc">Немецкая, 100 гр = стандартный диван</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px; margin-left: 20px;">
+                        <button type="button" onclick="changeChemQty(-1)" style="width: 45px; height: 45px; font-size: 28px; font-weight: bold; border: 2px solid #667eea; background: white; color: #667eea; border-radius: 10px; cursor: pointer;">−</button>
+                        <span id="chemQty" style="font-size: 32px; font-weight: bold; color: #667eea; min-width: 40px; text-align: center;">0</span>
+                        <button type="button" onclick="changeChemQty(1)" style="width: 45px; height: 45px; font-size: 28px; font-weight: bold; border: 2px solid #667eea; background: #667eea; color: white; border-radius: 10px; cursor: pointer;">+</button>
+                        <div class="equipment-price" id="chemPrice" style="margin-left: 10px;">0 ₽</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Форма данных клиента -->
+        <section>
+            <h2>📝 Ваши данные</h2>
+            <div style="background: #f8f9fa; padding: 30px; border-radius: 12px;">
+                
+                <!-- Имя -->
+                <div style="margin-bottom: 25px;">
+                    <label style="display: block; font-size: 20px; font-weight: 600; margin-bottom: 10px; color: #667eea;">👤 Имя:</label>
+                    <input type="text" id="clientName" placeholder="Ваше имя" style="width: 100%; padding: 16px; font-size: 20px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: Arial, sans-serif; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e0e0e0'">
+                </div>
+                
+                <!-- Телефон -->
+                <div style="margin-bottom: 25px;">
+                    <label style="display: block; font-size: 20px; font-weight: 600; margin-bottom: 10px; color: #28a745;">📞 Телефон:</label>
+                    <input type="tel" id="clientPhone" placeholder="+7 (___) ___-__-__" style="width: 100%; padding: 16px; font-size: 20px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: Arial, sans-serif; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e0e0e0'">
+                </div>
+                
+                <!-- Дата и время -->
+                <div style="margin-bottom: 25px;">
+                    <label style="display: block; font-size: 20px; font-weight: 600; margin-bottom: 10px; color: #667eea;">🕐 Дата и время:</label>
+                    <input type="text" id="datetime" placeholder="Например: 28 января, 14:00" style="width: 100%; padding: 16px; font-size: 20px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: Arial, sans-serif; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e0e0e0'">
+                </div>
+                
+                <!-- Адрес - заголовок -->
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; font-size: 20px; font-weight: 600; color: #667eea;">🏠 Адрес доставки:</label>
+                </div>
+                
+                <!-- Улица и дом -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label style="display: block; font-size: 16px; font-weight: 500; margin-bottom: 8px; color: #666;">Улица</label>
+                        <input type="text" id="address" placeholder="Название улицы" style="width: 100%; padding: 14px; font-size: 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: Arial, sans-serif; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e0e0e0'">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 16px; font-weight: 500; margin-bottom: 8px; color: #666;">Дом</label>
+                        <input type="text" id="house" placeholder="№" style="width: 100%; padding: 14px; font-size: 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: Arial, sans-serif; text-align: center; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e0e0e0'">
+                    </div>
+                </div>
+                
+                <!-- Подъезд, Этаж, Квартира -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 0;">
+                    <div>
+                        <label style="display: block; font-size: 16px; font-weight: 500; margin-bottom: 8px; color: #666;">Подъезд</label>
+                        <input type="text" id="entrance" placeholder="№" style="width: 100%; padding: 14px; font-size: 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: Arial, sans-serif; text-align: center; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e0e0e0'">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 16px; font-weight: 500; margin-bottom: 8px; color: #666;">Этаж</label>
+                        <input type="text" id="floor" placeholder="№" style="width: 100%; padding: 14px; font-size: 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: Arial, sans-serif; text-align: center; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e0e0e0'">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 16px; font-weight: 500; margin-bottom: 8px; color: #666;">Квартира</label>
+                        <input type="text" id="apartment" placeholder="№" style="width: 100%; padding: 14px; font-size: 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: Arial, sans-serif; text-align: center; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e0e0e0'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <button onclick="updateTotal(); return false;" style="padding: 12px 25px; font-size: 18px; background: #ffc107; color: #000; border: 2px solid #ff9800; border-radius: 10px; cursor: pointer; font-weight: bold;">
+                🔄 Пересчитать сумму
+            </button>
+        </div>
+
+        <!-- Итоговая сумма -->
+        <div class="total-section">
+            <div class="total-row">ИТОГО:</div>
+            <div class="total-price" id="totalPrice">0 ₽</div>
+        </div>
+
+        <!-- Повторная кнопка внизу -->
+        <div style="text-align: center; margin: 40px 0;">
+            <button onclick="sendOrder()" style="padding: 25px 60px; font-size: 32px; font-weight: bold; border-radius: 15px; background: #25D366; color: white; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">✅ Забронировать</button>
+            <p style="margin-top: 20px; font-size: 22px; color: #666;">
+                📱 Telegram / Телефон: <strong style="color: #25D366;">8 913 532 22 30</strong> (Роман)
+            </p>
+            <p style="margin-top: 10px; font-size: 20px; color: #666;">
+                🕐 Ежедневно с 8:00 до 22:00
+            </p>
+        </div>
+    </div>
+
+    <!-- Модальное окно применения оборудования -->
+    <div id="usageModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+        <div style="max-width: 900px; margin: 40px auto; background: white; border-radius: 20px; padding: 40px; position: relative;">
+            <button onclick="closeUsage()" style="position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border: none; background: #ff6b6b; color: white; font-size: 24px; border-radius: 50%; cursor: pointer; font-weight: bold;">×</button>
+            
+            <h2 style="font-size: 36px; color: #667eea; margin-bottom: 30px; text-align: center;">💡 Применение оборудования</h2>
+            
+            <div style="line-height: 1.8; font-size: 20px; color: #333;">
+                
+                <!-- Моющий пылесос -->
+                <div style="background: #e3f2fd; padding: 25px; border-radius: 12px; margin-bottom: 25px; border-left: 5px solid #2196f3;">
+                    <h3 style="font-size: 28px; color: #1976d2; margin-bottom: 15px;">🧹 Моющий пылесос KARCHER</h3>
+                    <p style="margin-bottom: 12px;"><strong>Как работает:</strong> Подаёт воду на поверхность и одновременно втягивает грязную воду обратно. Происходит глубокая промывка.</p>
+                    <p style="margin-bottom: 12px;"><strong>Для чего подходит:</strong></p>
+                    <ul style="margin-left: 25px; margin-bottom: 12px;">
+                        <li style="margin-bottom: 8px;">Диваны, матрасы, кресла</li>
+                        <li style="margin-bottom: 8px;">Ковры и ковролин</li>
+                        <li style="margin-bottom: 8px;">Полы с пористой структурой (с твёрдой насадкой и штангой)</li>
+                    </ul>
+                </div>
+
+                <!-- Щётки -->
+                <div style="background: #fff3e0; padding: 25px; border-radius: 12px; margin-bottom: 25px; border-left: 5px solid #ff9800;">
+                    <h3 style="font-size: 28px; color: #f57c00; margin-bottom: 15px;">🧽 Щётки (механическая и аккумуляторная)</h3>
+                    <p style="margin-bottom: 12px;"><strong>Применение:</strong> Для удаления старых, въевшихся загрязнений.</p>
+                    <p style="margin-bottom: 12px;"><strong>Механическая щётка:</strong> Работает вручную, требует физических усилий.</p>
+                    <p style="margin-bottom: 12px;"><strong>Аккумуляторная щётка:</strong> Работает от аккумулятора, чистит быстрее и легче.</p>
+                    <p style="margin-bottom: 0;"><strong>Важно:</strong> После чистки щёткой обязательно нужна промывка моющим пылесосом.</p>
+                </div>
+
+                <!-- Пароочиститель -->
+                <div style="background: #f3e5f5; padding: 25px; border-radius: 12px; margin-bottom: 25px; border-left: 5px solid #9c27b0;">
+                    <h3 style="font-size: 28px; color: #7b1fa2; margin-bottom: 15px;">💨 Пароочиститель</h3>
+                    <p style="margin-bottom: 12px;"><strong>Что можно чистить:</strong></p>
+                    <ul style="margin-left: 25px; margin-bottom: 12px;">
+                        <li style="margin-bottom: 8px;">Полы любого типа</li>
+                        <li style="margin-bottom: 8px;">Окна и зеркала</li>
+                        <li style="margin-bottom: 8px;">Стены и плитка</li>
+                        <li style="margin-bottom: 8px;">Духовые шкафы, печи</li>
+                        <li style="margin-bottom: 8px;">Сантехника</li>
+                    </ul>
+                    <p style="margin-bottom: 12px;"><strong>Разница между бытовым и профессиональным:</strong></p>
+                    <p style="margin-bottom: 8px;">• <strong>Бытовой:</strong> Меньше мощность, нужно отключать от розетки и ждать остывания клапана для доливки воды.</p>
+                    <p style="margin-bottom: 0;">• <strong>Профессиональный:</strong> Мощнее, можно доливать воду в любой момент без остановки.</p>
+                </div>
+
+                <!-- Химия -->
+                <div style="background: #e8f5e9; padding: 25px; border-radius: 12px; margin-bottom: 25px; border-left: 5px solid #4caf50;">
+                    <h3 style="font-size: 28px; color: #388e3c; margin-bottom: 15px;">🧴 Химия KÄRCHER (немецкая)</h3>
+                    <p style="margin-bottom: 12px;"><strong>Форма:</strong> Порошок</p>
+                    <p style="margin-bottom: 12px;"><strong>Расход:</strong></p>
+                    <ul style="margin-left: 25px; margin-bottom: 0;">
+                        <li style="margin-bottom: 8px;">100 грамм = 1 стандартный диван</li>
+                        <li style="margin-bottom: 8px;">100 грамм = 20 кв. м мытья полов</li>
+                    </ul>
+                </div>
+
+                <!-- Фен-сушка -->
+                <div style="background: #fce4ec; padding: 25px; border-radius: 12px; margin-bottom: 25px; border-left: 5px solid #e91e63;">
+                    <h3 style="font-size: 28px; color: #c2185b; margin-bottom: 15px;">💨 Фен-сушка промышленная</h3>
+                    <p style="margin-bottom: 12px;"><strong>Зачем нужна:</strong> Быстро высушивает поверхности, ускоряет процесс в несколько раз.</p>
+                    <p style="margin-bottom: 12px;"><strong>Малая фен-сушка:</strong> Для стандартного дивана.</p>
+                    <p style="margin-bottom: 12px;"><strong>Большая фен-сушка:</strong> Для больших объёмов работы.</p>
+                    <p style="margin-bottom: 0;"><strong>Плюс:</strong> Дует холодным воздухом, не портит и не деформирует материал.</p>
+                </div>
+
+                <!-- Готовые примеры -->
+                <div style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); padding: 30px; border-radius: 15px; border: 3px solid #667eea;">
+                    <h3 style="font-size: 32px; color: #667eea; margin-bottom: 25px; text-align: center;">📦 Готовые примеры</h3>
+                    
+                    <!-- Пример 1: Диван без фена -->
+                    <div style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <h4 style="font-size: 24px; color: #333; margin-bottom: 15px;">🛋️ Чистка стандартного дивана</h4>
+                        <ul style="margin-left: 25px; margin-bottom: 15px; font-size: 18px;">
+                            <li>Пылесос KARCHER — 1000₽</li>
+                            <li>Химия 100гр — 500₽</li>
+                            <li>Доставка — 500₽</li>
+                        </ul>
+                        <p style="font-size: 26px; font-weight: bold; color: #ff6b6b; margin-bottom: 15px;">Итого: 2000₽</p>
+                        <button onclick="selectExample('divan')" style="width: 100%; padding: 15px; font-size: 22px; font-weight: bold; background: #667eea; color: white; border: none; border-radius: 10px; cursor: pointer;">Выбрать этот вариант</button>
+                    </div>
+
+                    <!-- Пример 2: Диван с феном -->
+                    <div style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <h4 style="font-size: 24px; color: #333; margin-bottom: 15px;">🛋️ Чистка дивана + быстрая сушка</h4>
+                        <ul style="margin-left: 25px; margin-bottom: 15px; font-size: 18px;">
+                            <li>Пылесос KARCHER — 1000₽</li>
+                            <li>Химия 100гр — 500₽</li>
+                            <li>Фен-сушка малый — 500₽</li>
+                            <li>Доставка — 500₽</li>
+                        </ul>
+                        <p style="font-size: 26px; font-weight: bold; color: #ff6b6b; margin-bottom: 15px;">Итого: 2500₽</p>
+                        <button onclick="selectExample('divan-fen')" style="width: 100%; padding: 15px; font-size: 22px; font-weight: bold; background: #667eea; color: white; border: none; border-radius: 10px; cursor: pointer;">Выбрать этот вариант</button>
+                    </div>
+
+                    <!-- Пример 3: Полы 40м² -->
+                    <div style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <h4 style="font-size: 24px; color: #333; margin-bottom: 15px;">🏠 Мытьё полов (до 40 кв. м)</h4>
+                        <ul style="margin-left: 25px; margin-bottom: 15px; font-size: 18px;">
+                            <li>Пылесос KARCHER — 1000₽</li>
+                            <li>Химия для 40 кв.м — 1000₽</li>
+                            <li>Насадка для твёрдого пола — 300₽</li>
+                            <li>Доставка — 500₽</li>
+                        </ul>
+                        <p style="font-size: 26px; font-weight: bold; color: #ff6b6b; margin-bottom: 15px;">Итого: 2800₽</p>
+                        <button onclick="selectExample('poly')" style="width: 100%; padding: 15px; font-size: 22px; font-weight: bold; background: #667eea; color: white; border: none; border-radius: 10px; cursor: pointer;">Выбрать этот вариант</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно с текстом заказа -->
+    <div id="orderModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+        <div style="max-width: 700px; margin: 40px auto; background: white; border-radius: 20px; padding: 40px; position: relative;">
+            <button onclick="closeOrderModal()" style="position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border: none; background: #ff6b6b; color: white; font-size: 24px; border-radius: 50%; cursor: pointer; font-weight: bold;">×</button>
+            
+            <h2 style="font-size: 32px; color: #667eea; margin-bottom: 20px; text-align: center;">📋 Ваш заказ</h2>
+            
+            <!-- Инструкция -->
+            <div style="background: #fff3cd; border-left: 5px solid #ff6b6b; padding: 20px; border-radius: 10px; margin-bottom: 25px;">
+                <p style="font-size: 20px; font-weight: bold; color: #856404; margin-bottom: 12px;">📝 Как оформить заказ:</p>
+                <ol style="margin-left: 20px; color: #856404; font-size: 18px; line-height: 1.8;">
+                    <li style="margin-bottom: 8px;"><strong>1️⃣ Нажмите</strong> "Скопировать текст"</li>
+                    <li style="margin-bottom: 8px;"><strong>2️⃣ Нажмите</strong> "Открыть Telegram"</li>
+                    <li style="margin-bottom: 8px;"><strong>3️⃣ Вставьте</strong> текст в сообщение (долгий тап → Вставить)</li>
+                    <li><strong>4️⃣ Отправьте</strong> сообщение</li>
+                </ol>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 25px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button onclick="copyOrderText()" style="padding: 20px 40px; font-size: 24px; font-weight: bold; border-radius: 12px; background: #4caf50; color: white; border: none; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                    📋 Скопировать текст
+                </button>
+                <a href="https://t.me/+79135322230" target="_blank" style="display: inline-block; padding: 20px 40px; font-size: 24px; font-weight: bold; text-decoration: none; border-radius: 12px; background: #0088cc; color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                    📱 Открыть Telegram
+                </a>
+            </div>
+            
+            <div id="copySuccess" style="display: none; margin-bottom: 20px; padding: 15px; background: #d4edda; border: 2px solid #28a745; border-radius: 10px; text-align: center; color: #155724; font-size: 20px; font-weight: bold;">
+                ✅ Текст скопирован! Теперь откройте Telegram и вставьте его в сообщение
+            </div>
+            
+            <textarea id="orderText" readonly style="width: 100%; min-height: 350px; padding: 20px; font-size: 18px; font-family: monospace; border: 2px solid #667eea; border-radius: 10px; background: #f8f9fa; resize: vertical; line-height: 1.6;"></textarea>
+        </div>
+    </div>
+
+    <script>
+        // Количество химии
+        var chemQty = 0;
+        var chemPricePerUnit = 500;
+        var deliveryPrice = 500; // По умолчанию доставка выбрана
+
+        // Обновление цены доставки при выборе радиокнопки
+        function updateDeliveryPrice() {
+            var radios = document.querySelectorAll('input[name="delivery"]');
+            for (var i = 0; i < radios.length; i++) {
+                if (radios[i] && radios[i].checked) {
+                    var price = parseInt(radios[i].getAttribute('data-price'), 10);
+                    deliveryPrice = isNaN(price) ? 0 : price;
+                    break;
+                }
+            }
+            updateTotal();
+            return true;
+        }
+
+        function changeChemQty(delta) {
+            chemQty = Math.max(0, chemQty + delta);
+            document.getElementById('chemQty').textContent = chemQty;
+            var priceFormatted = (chemQty * chemPricePerUnit).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+            document.getElementById('chemPrice').textContent = priceFormatted;
+            document.getElementById('chemPrice').innerText = priceFormatted;
+            
+            // Обновляем чекбокс и его data-price для общего подсчёта
+            var checkbox = document.getElementById('chemQtyCheck');
+            checkbox.checked = chemQty > 0;
+            checkbox.setAttribute('data-price', chemQty * chemPricePerUnit);
+            
+            updateTotal();
+        }
+
+        // Подсчёт итоговой суммы - максимально простая версия для iOS
+        var checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        var totalPrice = document.getElementById('totalPrice');
+        
+        // Конвертируем NodeList в массив для старых браузеров
+        var checkboxArray = [];
+        for (var i = 0; i < checkboxes.length; i++) {
+            checkboxArray.push(checkboxes[i]);
+        }
+        
+        // ВАЖНО: Добавляем обработчики на document (делегирование для iOS)
+        document.addEventListener('change', function(e) {
+            var target = e.target || e.srcElement;
+            if (target && target.type === 'checkbox' && target.hasAttribute('data-price')) {
+                console.log('Checkbox changed:', target);
+                setTimeout(updateTotal, 10);
+            }
+        }, false);
+        
+        document.addEventListener('click', function(e) {
+            var target = e.target || e.srcElement;
+            if (target && target.type === 'checkbox' && target.hasAttribute('data-price')) {
+                console.log('Checkbox clicked:', target);
+                setTimeout(updateTotal, 50);
+            }
+        }, false);
+        
+        // Для iOS touch events
+        document.addEventListener('touchend', function(e) {
+            var target = e.target || e.srcElement;
+            if (target && target.type === 'checkbox' && target.hasAttribute('data-price')) {
+                console.log('Checkbox touched:', target);
+                setTimeout(updateTotal, 100);
+            }
+        }, false);
+        
+        function updateTotal() {
+            var total = 0;
+            
+            // Пересобираем список чекбоксов каждый раз
+            var allCheckboxes = document.querySelectorAll('input[type="checkbox"][data-price]');
+            
+            for (var i = 0; i < allCheckboxes.length; i++) {
+                var checkbox = allCheckboxes[i];
+                if (checkbox && checkbox.checked) {
+                    var price = parseInt(checkbox.getAttribute('data-price'), 10);
+                    if (!isNaN(price)) {
+                        total = total + price;
+                    }
+                }
+            }
+            
+            // Добавляем стоимость доставки
+            total = total + deliveryPrice;
+            
+            // Форматирование с пробелами для всех браузеров
+            var formattedTotal = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+            if (totalPrice) {
+                totalPrice.textContent = formattedTotal;
+                totalPrice.innerText = formattedTotal;
+                try {
+                    totalPrice.innerHTML = formattedTotal;
+                } catch(e) {}
+            }
+            
+            // Обновляем верхний счётчик
+            var topTotal = document.getElementById('topTotalPrice');
+            if (topTotal) {
+                var formattedTop = 'Итого: ' + total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+                topTotal.textContent = formattedTop;
+                topTotal.innerText = formattedTop;
+                try {
+                    topTotal.innerHTML = formattedTop;
+                } catch(e) {}
+            }
+            
+            console.log('Total calculated:', total, 'Delivery:', deliveryPrice);
+            return true;
+        }
+
+        // Управление модальным окном инструкции
+        function openInstructions() {
+            var modal = document.getElementById('instructionsModal');
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeInstructions() {
+            var modal = document.getElementById('instructionsModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Управление модальным окном применения
+        function openUsage() {
+            var modal = document.getElementById('usageModal');
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeUsage() {
+            var modal = document.getElementById('usageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Выбор готового примера
+        function selectExample(type) {
+            // Сбрасываем все галочки
+            checkboxArray.forEach(function(checkbox) {
+                checkbox.checked = false;
+            });
+            chemQty = 0;
+            changeChemQty(0);
+
+            // Выбираем нужное оборудование в зависимости от примера
+            var items = document.querySelectorAll('.equipment-item');
+            
+            if (type === 'divan') {
+                // Пылесос + Химия 100гр + Доставка
+                selectItemByName('Пылесос KARCHER');
+                changeChemQty(1);
+                selectDelivery(true);
+            } else if (type === 'divan-fen') {
+                // Пылесос + Химия + Фен малый + Доставка
+                selectItemByName('Пылесос KARCHER');
+                changeChemQty(1);
+                selectItemByName('Фен-сушка малый');
+                selectDelivery(true);
+            } else if (type === 'poly') {
+                // Пылесос + Химия 40м² + Насадка + Доставка
+                selectItemByName('Пылесос KARCHER');
+                selectItemByName('Химия KÄRCHER', 'до 40 кв. м');
+                selectItemByName('Насадка для твёрдого пола');
+                selectDelivery(true);
+            }
+
+            // Закрываем окно применения
+            closeUsage();
+
+            // Прокручиваем к списку оборудования
+            document.querySelector('h2').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Вспомогательная функция для выбора элемента по названию
+        function selectItemByName(name, desc) {
+            var items = document.querySelectorAll('.equipment-item');
+            items.forEach(function(item) {
+                var nameEl = item.querySelector('.equipment-name');
+                var descEl = item.querySelector('.equipment-desc');
+                if (nameEl && nameEl.textContent.includes(name)) {
+                    if (!desc || (descEl && descEl.textContent.includes(desc))) {
+                        var checkbox = item.querySelector('input[type="checkbox"]');
+                        if (checkbox) {
+                            checkbox.checked = true;
+                        }
+                    }
+                }
+            });
+            updateTotal();
+        }
+
+        // Вспомогательная функция для выбора доставки
+        function selectDelivery(needDelivery) {
+            var radios = document.querySelectorAll('input[name="delivery"]');
+            for (var i = 0; i < radios.length; i++) {
+                if (needDelivery && radios[i].value === 'delivery') {
+                    radios[i].checked = true;
+                } else if (!needDelivery && radios[i].value === 'pickup') {
+                    radios[i].checked = true;
+                }
+            }
+            updateDeliveryPrice();
+        }
+
+        // Закрытие при клике вне окна
+        document.getElementById('instructionsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeInstructions();
+            }
+        });
+
+        document.getElementById('usageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeUsage();
+            }
+        });
+
+        // Скачивание инструкции
+        function downloadInstructions() {
+            var text = 'ИНСТРУКЦИЯ ПО ИСПОЛЬЗОВАНИЮ ОБОРУДОВАНИЯ\n\n' +
+'⚠️ ВАЖНО:\n' +
+'• Следите, чтобы ёмкость с водой или химией не опустошалась полностью.\n' +
+'• Чтобы бачок с грязной водой не переполнялся.\n\n' +
+'🔧 РЕЖИМЫ РАБОТЫ:\n' +
+'• Подача химии: одна включённая кнопка справа.\n' +
+'• Промывка мебели: две нажатые кнопки одновременно (подача воды + втягивание) при нажатом дополнительно курке для подачи воды.\n\n' +
+'🛠️ ВОЗМОЖНЫЕ НЕИСПРАВНОСТИ:\n' +
+'Сильно загудел — мало жидкости, хватает воздух:\n' +
+'1. Выключить кнопки\n' +
+'2. Долить в ёмкость воду или воду с химией\n' +
+'3. Вначале включить одну правую кнопку\n' +
+'4. Зажать курок подачи воды и прокачать до исчезновения звука\n' +
+'5. Дальше можно работать в штатном режиме\n\n' +
+'Если что-то протекает: не доподключено в быстросъём.\n\n' +
+'🧴 РАБОТА С ХИМИЕЙ:\n' +
+'• Химия разводится тёплой водой не более 50°C\n' +
+'• Перед работой дать раствориться 15–20 минут, можно дополнительно перемешать\n' +
+'• После нанесения химии также дать 15–20 минут и можно смывать\n' +
+'• ⚠️ Свою химию, не предназначенную для моющего пылесоса, заливать в пылесос ЗАПРЕЩЕНО! Во избежание выхода из строя оборудования.\n\n' +
+'💧 ПОСЛЕ ЗАВЕРШЕНИЯ РАБОТ:\n' +
+'Для удаления воды из пылесоса достаточно вставить в отсек воды шланг с насадкой или без и нажать левую кнопку всасывания — весь остаток воды уйдёт в бак с грязной водой.\n\n' +
+'📞 НЕШТАТНАЯ СИТУАЦИЯ:\n' +
+'8 913 532 22 30 (Роман)';
+
+            var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            var url = window.URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'Инструкция_по_использованию_оборудования.txt';
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function() {
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            }, 100);
+        }
+
+        // Формирование и отправка заказа - новая версия с модальным окном
+        function sendOrder() {
+            // Собираем выбранное оборудование
+            var selectedItems = [];
+            var total = 0;
+            
+            checkboxArray.forEach(function(checkbox) {
+                if (checkbox.checked && checkbox.id !== 'chemQtyCheck') {
+                    var item = checkbox.parentElement;
+                    while (item && !item.classList.contains('equipment-item')) {
+                        item = item.parentElement;
+                    }
+                    if (item) {
+                        var nameElement = item.querySelector('.equipment-name');
+                        var name = nameElement ? nameElement.textContent : 'Неизвестно';
+                        var price = parseInt(checkbox.getAttribute('data-price'), 10);
+                        selectedItems.push(name + ' - ' + price + '₽');
+                        total += price;
+                    }
+                }
+            });
+
+            // Добавляем химию с количеством
+            if (chemQty > 0) {
+                var chemTotal = chemQty * chemPricePerUnit;
+                selectedItems.push('Химия KÄRCHER 100гр x' + chemQty + ' - ' + chemTotal + '₽');
+                total += chemTotal;
+            }
+
+            // Добавляем доставку или самовывоз
+            var deliveryMethod = '';
+            if (deliveryPrice > 0) {
+                selectedItems.push('Доставка - ' + deliveryPrice + '₽');
+                deliveryMethod = 'Доставка';
+                total += deliveryPrice;
+            } else {
+                selectedItems.push('Самовывоз - 0₽');
+                deliveryMethod = 'Самовывоз';
+            }
+
+            // Если ничего не выбрано
+            if (selectedItems.length === 0) {
+                alert('Выберите хотя бы одну позицию оборудования');
+                return;
+            }
+
+            // Собираем данные клиента
+            var clientName = document.getElementById('clientName').value || 'Не указано';
+            var clientPhone = document.getElementById('clientPhone').value || 'Не указано';
+            var datetime = document.getElementById('datetime').value || 'Не указано';
+            var street = document.getElementById('address').value || '';
+            var house = document.getElementById('house').value || '';
+            var address = street + (house ? ', д. ' + house : '');
+            if (!address) address = 'Не указано';
+            var entrance = document.getElementById('entrance').value || 'Не указано';
+            var floor = document.getElementById('floor').value || 'Не указано';
+            var apartment = document.getElementById('apartment').value || 'Не указано';
+
+            // Формируем текст заказа построчно
+            var orderLines = [];
+            orderLines.push('🧹 НОВЫЙ ЗАКАЗ');
+            orderLines.push('');
+            orderLines.push('👤 Клиент: ' + clientName);
+            orderLines.push('📞 Телефон: ' + clientPhone);
+            orderLines.push('🕐 Время: ' + datetime);
+            orderLines.push('🏠 Адрес: ' + address);
+            orderLines.push('🚪 Подъезд: ' + entrance + ', Этаж: ' + floor + ', Кв: ' + apartment);
+            orderLines.push('');
+            orderLines.push('📦 ОБОРУДОВАНИЕ:');
+            
+            for (var i = 0; i < selectedItems.length; i++) {
+                orderLines.push(selectedItems[i]);
+            }
+            
+            orderLines.push('');
+            orderLines.push('💰 ИТОГО: ' + total + '₽');
+
+            var orderText = orderLines.join('\n');
+
+            // Показываем модальное окно с текстом заказа
+            document.getElementById('orderText').value = orderText;
+            document.getElementById('orderModal').style.display = 'block';
+            document.getElementById('copySuccess').style.display = 'none';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Закрытие модального окна заказа
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Копирование текста заказа в буфер обмена
+        function copyOrderText() {
+            var textarea = document.getElementById('orderText');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999); // Для мобильных
+            
+            try {
+                var successful = document.execCommand('copy');
+                if (successful) {
+                    document.getElementById('copySuccess').style.display = 'block';
+                } else {
+                    // Фоллбэк для современных браузеров
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(textarea.value).then(function() {
+                            document.getElementById('copySuccess').style.display = 'block';
+                        }).catch(function() {
+                            alert('Не удалось скопировать. Выделите текст вручную и нажмите Ctrl+C (Cmd+C на Mac)');
+                        });
+                    } else {
+                        alert('Выделите текст вручную и нажмите Ctrl+C (Cmd+C на Mac)');
+                    }
+                }
+            } catch (err) {
+                alert('Выделите текст вручную и нажмите Ctrl+C (Cmd+C на Mac)');
+            }
+        }
+
+        // Закрытие модального окна заказа при клике вне его
+        document.getElementById('orderModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeOrderModal();
+            }
+        });
+
+        // Принудительный пересчёт при загрузке страницы (для iOS)
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                updateTotal();
+            }, 200);
+        });
+
+        // Принудительный пересчёт при возврате на страницу (для iOS)
+        window.addEventListener('pageshow', function() {
+            setTimeout(function() {
+                updateTotal();
+            }, 100);
+        });
+    </script>
+</body>
+</html>
